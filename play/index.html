@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>CatSnake</title>
+    <style>
+      html, body {
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #231F20;
+      }
+
+      #unity-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #231F20;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" width=1280 height=720 tabindex="-1"></canvas>
+    <script src="Build/6cc00c57ae74fd0716d03b16eda05878.loader.js"></script>
+    <script>
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/910778d38031feda57b09b19db20710d.data",
+        frameworkUrl: "Build/e37de86f0705cdf2a5798d9d037a0f99.framework.js",
+        codeUrl: "Build/3f628fd33942ac2c653b8986007c0a24.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "CatSnake",
+        productVersion: "0.1.0",
+        // Retina canvases roughly double GPU fill; clamp for WebGL playability.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1),
+      }).catch((message) => {
+        alert(message);
+      });
+    </script>
+  </body>
+</html>
