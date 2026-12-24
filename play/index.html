@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
-    <title>CatSnake</title>
+    <title>Cat Snake</title>
     <style>
       html, body {
         padding: 0;
@@ -25,19 +25,28 @@
   </head>
   <body>
     <canvas id="unity-canvas" width=1280 height=720 tabindex="-1"></canvas>
-    <script src="Build/6cc00c57ae74fd0716d03b16eda05878.loader.js"></script>
+    <script src="Build/b6cf814b338587194f87dad9bac872d6.loader.js"></script>
     <script>
       createUnityInstance(document.querySelector("#unity-canvas"), {
         arguments: [],
-        dataUrl: "Build/910778d38031feda57b09b19db20710d.data",
-        frameworkUrl: "Build/e37de86f0705cdf2a5798d9d037a0f99.framework.js",
-        codeUrl: "Build/3f628fd33942ac2c653b8986007c0a24.wasm",
+        dataUrl: "Build/3894addab051540b3a50cc85aafd1cba.data",
+        frameworkUrl: "Build/85a24cafe0dde68e1be7cc7d1b924de8.framework.js",
+        codeUrl: "Build/33b5e44d8ab73a391a78095057a2b187.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
-        productName: "CatSnake",
+        productName: "Cat Snake",
         productVersion: "0.1.0",
-        // Retina canvases roughly double GPU fill; clamp for WebGL playability.
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1),
+        devicePixelRatio: (function () {
+          // Render near Full HD (1920x1080), matching a desktop window, without
+          // going past the screen's native pixel density.
+          var cssW = Math.max(1, window.innerWidth || 1);
+          var cssH = Math.max(1, window.innerHeight || 1);
+          var cssLong = Math.max(cssW, cssH);
+          var cssShort = Math.min(cssW, cssH);
+          var needed = Math.min(1920 / cssLong, 1080 / cssShort);
+          var nativeDpr = window.devicePixelRatio || 1;
+          return Math.min(nativeDpr, Math.max(1, needed));
+        })(),
       }).catch((message) => {
         alert(message);
       });
