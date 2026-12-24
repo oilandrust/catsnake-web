@@ -42,13 +42,34 @@
           <a class="button" href="#download">Get the app</a>
         </div>
       </div>
-      <div class="hero-trailer">
-        <iframe
-          title="CatSnake trailer"
-          src="https://www.youtube.com/embed/LqgtTnfcQ30"
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-          loading="lazy"></iframe>
+      <div class="hero-gallery" id="hero-gallery">
+        <div class="hero-stage">
+          <img class="hero-gif" src="assets/gifs/01-this-is-catsnake.gif" alt="This is CatSnake">
+          <div class="hero-fade" aria-hidden="true"></div>
+        </div>
+        <div class="hero-thumbs" role="tablist" aria-label="CatSnake clips">
+          <button class="hero-thumb is-active" type="button" data-index="0" aria-label="This is CatSnake">
+            <img src="assets/gifs/thumbs/01-this-is-catsnake.jpg" alt="">
+          </button>
+          <button class="hero-thumb" type="button" data-index="1" aria-label="Push boxes">
+            <img src="assets/gifs/thumbs/02-push-boxes.jpg" alt="">
+          </button>
+          <button class="hero-thumb" type="button" data-index="2" aria-label="Solve puzzles">
+            <img src="assets/gifs/thumbs/03-solve-puzzles.jpg" alt="">
+          </button>
+          <button class="hero-thumb" type="button" data-index="3" aria-label="Team up">
+            <img src="assets/gifs/thumbs/04-team-up.jpg" alt="">
+          </button>
+          <button class="hero-thumb" type="button" data-index="4" aria-label="Explore">
+            <img src="assets/gifs/thumbs/05-explore.jpg" alt="">
+          </button>
+          <button class="hero-thumb" type="button" data-index="5" aria-label="And grooooow">
+            <img src="assets/gifs/thumbs/06-and-grooooow.jpg" alt="">
+          </button>
+          <button class="hero-thumb" type="button" data-index="6" aria-label="Does this puzzle work">
+            <img src="assets/gifs/thumbs/07-puzzle-work.jpg" alt="">
+          </button>
+        </div>
       </div>
     </section>
 
@@ -81,7 +102,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#3DDC84" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-1.5332 8.2383c.5354 0 .9693.433.9693.9684 0 .536-.4339.9684-.9693.9684s-.9684-.4324-.9684-.9684c0-.5354.433-.9684.9684-.9684zm-9.8125 0c.5354 0 .9693.433.9693.9684 0 .536-.4339.9684-.9693.9684A.968.968 0 0 1 6.125 14.765c0-.5354.4339-.9684.9688-.9684z"/>
           </svg>
-          <span>Download the APK</span>
+          <span>Download for Android</span>
         </a>
         <a class="download-icon" id="windows-link" href="https://github.com/oilandrust/catsnake-web/releases/latest/download/CatSnake-Windows.zip">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -93,6 +114,7 @@
     </section>
 
     <section id="follow" class="follow">
+      <img class="follow-image" src="assets/subscribe-for-updates.gif" alt="CatSnake peeking out of a wooden crate">
       <div class="socials">
         <a class="social-icon" href="https://oliver-rust.itch.io/" target="_blank" rel="noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true">

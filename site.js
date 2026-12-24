@@ -128,3 +128,121 @@ window.addEventListener("scroll", () => {
   navTicking = true;
   requestAnimationFrame(updateNavVisibility);
 }, { passive: true });
+
+const heroSlides = [
+  { src: "assets/gifs/01-this-is-catsnake.gif", alt: "This is CatSnake", duration: 10340 },
+  { src: "assets/gifs/02-push-boxes.gif", alt: "Push boxes", duration: 3270 },
+  { src: "assets/gifs/03-solve-puzzles.gif", alt: "Solve puzzles", duration: 6940 },
+  { src: "assets/gifs/04-team-up.gif", alt: "Team up", duration: 4940 },
+  { src: "assets/gifs/05-explore.gif", alt: "Explore", duration: 4140 },
+  { src: "assets/gifs/06-and-grooooow.gif", alt: "And grooooow", duration: 5870 },
+  { src: "assets/gifs/07-puzzle-work.gif", alt: "Does this puzzle work", duration: 12340 },
+];
+
+const heroGallery = document.getElementById("hero-gallery");
+const heroGif = heroGallery ? heroGallery.querySelector(".hero-gif") : null;
+const heroFade = heroGallery ? heroGallery.querySelector(".hero-fade") : null;
+const heroThumbs = heroGallery ? [...heroGallery.querySelectorAll(".hero-thumb")] : [];
+const heroThumbsRow = heroGallery ? heroGallery.querySelector(".hero-thumbs") : null;
+const heroFadeMs = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280;
+
+let heroIndex = 0;
+let heroTimer = null;
+let heroHovering = false;
+let heroTransitioning = false;
+let heroPending = null;
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function setHeroThumb(index) {
+  heroThumbs.forEach((thumb, i) => {
+    thumb.classList.toggle("is-active", i === index);
+  });
+}
+
+function scheduleHeroAdvance() {
+  clearTimeout(heroTimer);
+  if (heroHovering || !heroSlides[heroIndex]) return;
+  heroTimer = setTimeout(() => {
+    requestHeroSlide((heroIndex + 1) % heroSlides.length);
+  }, heroSlides[heroIndex].duration);
+}
+
+function loadHeroSlide(index) {
+  const slide = heroSlides[index];
+  return new Promise((resolve) => {
+    const next = new Image();
+    next.onload = () => resolve();
+    next.onerror = () => resolve();
+    next.src = slide.src;
+  }).then(() => {
+    heroGif.src = `${slide.src}?play=${Date.now()}`;
+    heroGif.alt = slide.alt;
+    heroIndex = index;
+    setHeroThumb(index);
+  });
+}
+
+async function fadeHeroTo(index) {
+  heroTransitioning = true;
+  if (heroFadeMs) {
+    heroFade.classList.add("is-on");
+    await wait(heroFadeMs);
+  }
+  await loadHeroSlide(index);
+  if (heroFadeMs) {
+    heroFade.classList.remove("is-on");
+    await wait(heroFadeMs);
+  }
+  heroTransitioning = false;
+}
+
+async function requestHeroSlide(index) {
+  heroPending = index;
+  if (heroTransitioning) return;
+
+  while (heroPending !== null) {
+    const next = heroPending;
+    heroPending = null;
+    if (next !== heroIndex) await fadeHeroTo(next);
+  }
+
+  scheduleHeroAdvance();
+}
+
+if (heroGallery && heroGif && heroFade) {
+  heroThumbs.forEach((thumb) => {
+    const index = Number(thumb.dataset.index);
+    thumb.addEventListener("mouseenter", () => {
+      heroHovering = true;
+      clearTimeout(heroTimer);
+      requestHeroSlide(index);
+    });
+    thumb.addEventListener("focus", () => {
+      heroHovering = true;
+      clearTimeout(heroTimer);
+      requestHeroSlide(index);
+    });
+    thumb.addEventListener("click", () => {
+      requestHeroSlide(index);
+    });
+  });
+
+  if (heroThumbsRow) {
+    heroThumbsRow.addEventListener("mouseleave", () => {
+      heroHovering = false;
+      scheduleHeroAdvance();
+    });
+  }
+
+  heroGallery.addEventListener("focusout", (event) => {
+    if (!heroGallery.contains(event.relatedTarget)) {
+      heroHovering = false;
+      scheduleHeroAdvance();
+    }
+  });
+
+  scheduleHeroAdvance();
+}

@@ -215,20 +215,70 @@ h1 {
   color: #3a210f;
 }
 
-.hero-trailer {
-  width: min(280px, 70vw);
+.hero-gallery {
+  width: min(320px, 100%);
   justify-self: center;
-  aspect-ratio: 9 / 16;
+}
+
+.hero-stage {
+  position: relative;
+  aspect-ratio: 1;
   overflow: hidden;
   background: #000;
   box-shadow: var(--shadow);
 }
 
-.hero-trailer iframe {
+.hero-gif {
   display: block;
   width: 100%;
   height: 100%;
-  border: 0;
+  object-fit: cover;
+}
+
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.hero-fade.is-on {
+  opacity: 1;
+}
+
+.hero-thumbs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.hero-thumb {
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+
+.hero-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.hero-thumb.is-active,
+.hero-thumb:hover,
+.hero-thumb:focus-visible {
+  border-color: var(--orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade {
+    transition: none;
+  }
 }
 
 .stage,
@@ -246,8 +296,15 @@ h1 {
 
 .follow {
   width: min(28rem, 100%);
-  margin-top: 4.5rem;
+  margin-top: 2.5rem;
   margin-inline: auto;
+}
+
+.follow-image {
+  display: block;
+  width: 75%;
+  height: auto;
+  margin: 0 auto 2.5rem;
 }
 
 #play,
@@ -457,8 +514,17 @@ footer {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .hero-trailer {
-    order: -1;
-    width: min(220px, 62vw);
+  .hero-gallery {
+    width: min(280px, 78vw);
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .actions .button {
+    width: 100%;
   }
 }
