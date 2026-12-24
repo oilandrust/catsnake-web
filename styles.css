@@ -409,12 +409,23 @@ h1 {
 }
 
 .stage-frame:fullscreen,
-.stage-frame:-webkit-full-screen {
+.stage-frame:-webkit-full-screen,
+.stage-frame.is-expanded {
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
   border: 0;
   background: #000;
+}
+
+.stage-frame.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+body.is-playing-expanded {
+  overflow: hidden;
 }
 
 .stage-frame:fullscreen .play-start,
@@ -423,12 +434,14 @@ h1 {
 }
 
 .stage-frame:fullscreen .icon-enter,
-.stage-frame:-webkit-full-screen .icon-enter {
+.stage-frame:-webkit-full-screen .icon-enter,
+.stage-frame.is-expanded .icon-enter {
   display: none;
 }
 
 .stage-frame:fullscreen .icon-exit,
-.stage-frame:-webkit-full-screen .icon-exit {
+.stage-frame:-webkit-full-screen .icon-exit,
+.stage-frame.is-expanded .icon-exit {
   display: block;
 }
 

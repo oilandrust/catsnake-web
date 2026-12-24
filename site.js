@@ -26,8 +26,35 @@ const startPanel = document.getElementById("play-start");
 const startBtn = document.getElementById("start-btn");
 const gameFrame = player ? player.querySelector("iframe") : null;
 
-function startGame() {
+function isMobilePlay() {
+  return window.matchMedia("(max-width: 800px)").matches;
+}
+
+function setExpandedPlay(active) {
+  if (!player) return;
+  player.classList.toggle("is-expanded", active);
+  document.body.classList.toggle("is-playing-expanded", active);
+}
+
+async function enterPlayerFullscreen() {
+  if (!player || isPlayerFullscreen()) return;
+
+  try {
+    if (player.requestFullscreen) await player.requestFullscreen();
+    else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
+  } catch {
+    // Fullscreen can be blocked by the browser; mobile play can still fill the screen.
+  }
+}
+
+async function startGame() {
   if (!gameFrame || gameFrame.getAttribute("src")) return;
+
+  if (isMobilePlay()) {
+    await enterPlayerFullscreen();
+    if (!isPlayerFullscreen()) setExpandedPlay(true);
+  }
+
   gameFrame.hidden = false;
   gameFrame.src = "play/";
   if (startPanel) startPanel.hidden = true;
@@ -50,6 +77,7 @@ async function stopGame() {
 
   gameFrame.removeAttribute("src");
   gameFrame.hidden = true;
+  setExpandedPlay(false);
   if (startPanel) startPanel.hidden = false;
   if (fullscreenBtn) fullscreenBtn.hidden = true;
   if (stopBtn) stopBtn.hidden = true;
@@ -84,10 +112,11 @@ async function toggleFullscreen() {
     if (isPlayerFullscreen()) {
       if (document.exitFullscreen) await document.exitFullscreen();
       else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-    } else if (player.requestFullscreen) {
-      await player.requestFullscreen();
-    } else if (player.webkitRequestFullscreen) {
-      player.webkitRequestFullscreen();
+    } else if (player.classList.contains("is-expanded")) {
+      setExpandedPlay(false);
+    } else {
+      await enterPlayerFullscreen();
+      if (!isPlayerFullscreen() && isMobilePlay()) setExpandedPlay(true);
     }
   } catch {
     // Fullscreen can be blocked by the browser; leave the embedded player as-is.
@@ -151,6 +180,7 @@ let heroTimer = null;
 let heroHovering = false;
 let heroTransitioning = false;
 let heroPending = null;
+let heroSlideStartedAt = 0;
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -165,9 +195,11 @@ function setHeroThumb(index) {
 function scheduleHeroAdvance() {
   clearTimeout(heroTimer);
   if (heroHovering || !heroSlides[heroIndex]) return;
+  const elapsed = heroSlideStartedAt ? performance.now() - heroSlideStartedAt : 0;
+  const waitMs = Math.max(0, heroSlides[heroIndex].duration - elapsed - heroFadeMs);
   heroTimer = setTimeout(() => {
     requestHeroSlide((heroIndex + 1) % heroSlides.length);
-  }, heroSlides[heroIndex].duration);
+  }, waitMs);
 }
 
 function loadHeroSlide(index) {
@@ -181,6 +213,7 @@ function loadHeroSlide(index) {
     heroGif.src = `${slide.src}?play=${Date.now()}`;
     heroGif.alt = slide.alt;
     heroIndex = index;
+    heroSlideStartedAt = performance.now();
     setHeroThumb(index);
   });
 }
@@ -244,6 +277,7 @@ if (heroGallery && heroGif && heroFade) {
     }
   });
 
+  heroSlideStartedAt = performance.now();
   scheduleHeroAdvance();
 }
 
