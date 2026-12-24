@@ -36,6 +36,66 @@ function setExpandedPlay(active) {
   document.body.classList.toggle("is-playing-expanded", active);
 }
 
+function isPortraitPlay() {
+  return window.matchMedia("(orientation: portrait)").matches;
+}
+
+function isPlayerExpanded() {
+  return !!(player && (isPlayerFullscreen() || player.classList.contains("is-expanded")));
+}
+
+function notifyGameResize() {
+  if (!gameFrame || !gameFrame.contentWindow) return;
+  try {
+    gameFrame.contentWindow.dispatchEvent(new Event("resize"));
+  } catch {
+    // The iframe may not be ready yet.
+  }
+}
+
+function updateLandscapeFallback() {
+  if (!player) return;
+  const forceLandscape = isMobilePlay() && isPlayerExpanded() && isPortraitPlay();
+  player.classList.toggle("is-force-landscape", forceLandscape);
+  notifyGameResize();
+}
+
+async function lockLandscape() {
+  if (!isMobilePlay()) return;
+
+  try {
+    if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock("landscape");
+    }
+  } catch {
+    // Orientation lock needs fullscreen on many phones, and some browsers block it.
+  }
+
+  if (isPortraitPlay()) {
+    setExpandedPlay(true);
+    if (isPlayerFullscreen()) {
+      try {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch {
+        // Keep the expanded landscape fallback even if fullscreen cannot exit cleanly.
+      }
+    }
+  }
+
+  updateLandscapeFallback();
+}
+
+function unlockLandscape() {
+  try {
+    if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+  } catch {
+    // Ignore unlock failures when leaving play.
+  }
+
+  if (player) player.classList.remove("is-force-landscape");
+}
+
 async function enterPlayerFullscreen() {
   if (!player || isPlayerFullscreen()) return;
 
@@ -53,6 +113,7 @@ async function startGame() {
   if (isMobilePlay()) {
     await enterPlayerFullscreen();
     if (!isPlayerFullscreen()) setExpandedPlay(true);
+    await lockLandscape();
   }
 
   gameFrame.hidden = false;
@@ -78,6 +139,7 @@ async function stopGame() {
   gameFrame.removeAttribute("src");
   gameFrame.hidden = true;
   setExpandedPlay(false);
+  unlockLandscape();
   if (startPanel) startPanel.hidden = false;
   if (fullscreenBtn) fullscreenBtn.hidden = true;
   if (stopBtn) stopBtn.hidden = true;
@@ -114,9 +176,12 @@ async function toggleFullscreen() {
       else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
     } else if (player.classList.contains("is-expanded")) {
       setExpandedPlay(false);
+      unlockLandscape();
     } else {
       await enterPlayerFullscreen();
       if (!isPlayerFullscreen() && isMobilePlay()) setExpandedPlay(true);
+      if (isPlayerExpanded()) await lockLandscape();
+      else unlockLandscape();
     }
   } catch {
     // Fullscreen can be blocked by the browser; leave the embedded player as-is.
@@ -129,8 +194,17 @@ if (fullscreenBtn) {
   fullscreenBtn.addEventListener("click", toggleFullscreen);
 }
 
-document.addEventListener("fullscreenchange", syncFullscreenButton);
-document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+function syncPlayOrientation() {
+  syncFullscreenButton();
+  if (isPlayerFullscreen()) lockLandscape();
+  else if (!player || !player.classList.contains("is-expanded")) unlockLandscape();
+  else updateLandscapeFallback();
+}
+
+document.addEventListener("fullscreenchange", syncPlayOrientation);
+document.addEventListener("webkitfullscreenchange", syncPlayOrientation);
+window.addEventListener("orientationchange", updateLandscapeFallback);
+window.addEventListener("resize", updateLandscapeFallback);
 
 const nav = document.querySelector(".top");
 let lastScrollY = window.scrollY;

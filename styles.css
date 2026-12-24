@@ -428,6 +428,20 @@ body.is-playing-expanded {
   overflow: hidden;
 }
 
+.stage-frame.is-force-landscape,
+.stage-frame.is-force-landscape:fullscreen,
+.stage-frame.is-force-landscape:-webkit-full-screen {
+  position: fixed;
+  top: 0;
+  left: 100vw;
+  z-index: 20;
+  width: 100vh;
+  height: 100vw;
+  max-width: none;
+  transform: rotate(90deg);
+  transform-origin: top left;
+}
+
 .stage-frame:fullscreen .play-start,
 .stage-frame:-webkit-full-screen .play-start {
   background: #000;
