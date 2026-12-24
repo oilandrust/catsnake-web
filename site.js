@@ -246,3 +246,53 @@ if (heroGallery && heroGif && heroFade) {
 
   scheduleHeroAdvance();
 }
+
+const heroCopy = document.querySelector(".hero-copy");
+const heroStage = heroGallery ? heroGallery.querySelector(".hero-stage") : null;
+
+function syncHeroGallerySize() {
+  if (!heroCopy || !heroGallery || !heroStage || !heroThumbsRow) return;
+
+  if (window.matchMedia("(max-width: 800px)").matches) {
+    heroGallery.style.width = "";
+    heroStage.style.width = "";
+    heroStage.style.height = "";
+    return;
+  }
+
+  const copyHeight = heroCopy.getBoundingClientRect().height;
+  if (copyHeight < 1) return;
+
+  const thumbsGap = parseFloat(getComputedStyle(heroThumbsRow).marginTop) || 0;
+  let stageSize = copyHeight;
+
+  for (let i = 0; i < 4; i += 1) {
+    heroGallery.style.width = `${stageSize}px`;
+    heroStage.style.width = `${stageSize}px`;
+    heroStage.style.height = `${stageSize}px`;
+
+    const thumbsHeight = heroThumbsRow.getBoundingClientRect().height;
+    if (thumbsHeight < 1) return;
+    stageSize = copyHeight - thumbsHeight - thumbsGap;
+    if (stageSize < 1) return;
+  }
+
+  heroStage.style.width = `${stageSize}px`;
+  heroStage.style.height = `${stageSize}px`;
+  heroGallery.style.width = `${stageSize}px`;
+}
+
+syncHeroGallerySize();
+window.addEventListener("resize", syncHeroGallerySize);
+window.addEventListener("load", syncHeroGallerySize);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(syncHeroGallerySize);
+}
+if (heroThumbsRow) {
+  heroThumbsRow.querySelectorAll("img").forEach((thumb) => {
+    if (!thumb.complete) thumb.addEventListener("load", syncHeroGallerySize);
+  });
+}
+if (heroCopy && typeof ResizeObserver === "function") {
+  new ResizeObserver(syncHeroGallerySize).observe(heroCopy);
+}
