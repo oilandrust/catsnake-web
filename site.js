@@ -233,7 +233,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 const heroSlides = [
-  { src: "assets/gifs/01-this-is-catsnake.gif", alt: "This is CatSnake", duration: 10340 },
+  { src: "assets/gifs/01-this-is-catsnake.gif", alt: "This is CatSnake", duration: 5600 },
   { src: "assets/gifs/02-push-boxes.gif", alt: "Push boxes", duration: 3270 },
   { src: "assets/gifs/03-solve-puzzles.gif", alt: "Solve puzzles", duration: 6940 },
   { src: "assets/gifs/04-team-up.gif", alt: "Team up", duration: 4940 },

@@ -111,6 +111,12 @@ main {
   padding: 2rem 0 4rem;
 }
 
+.hero-play {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
 .hero {
   display: grid;
   grid-template-columns: auto auto;
@@ -120,6 +126,10 @@ main {
   max-width: 100%;
   margin-inline: auto;
   padding: 1.5rem 0 2.5rem;
+}
+
+.stage {
+  width: 100%;
 }
 
 h1,
@@ -548,6 +558,7 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .hero-play,
   .hero {
     width: 100%;
     margin-inline: 0;
