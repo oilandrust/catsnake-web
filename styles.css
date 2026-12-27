@@ -130,6 +130,31 @@ main {
 
 .stage {
   width: 100%;
+  margin-top: 3rem;
+}
+
+.hero-blurb {
+  width: 34rem;
+  max-width: min(34rem, calc(100vw - 2rem));
+  margin: 1.75rem auto 0;
+  color: var(--muted);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.hero-blurb p {
+  margin: 0;
+}
+
+.hero-blurb p + p {
+  margin-top: 0.9rem;
+}
+
+.hero-blurb-question {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 h1,
@@ -305,8 +330,12 @@ h1 {
 .stage,
 .downloads,
 .follow {
-  margin-top: 1.5rem;
   scroll-margin-top: 5rem;
+}
+
+.downloads,
+.follow {
+  margin-top: 1.5rem;
 }
 
 .downloads {
