@@ -17555,13 +17555,13 @@ var dynCall_iiddi = makeInvalidEarlyAccess('dynCall_iiddi');
 var dynCall_iijji = makeInvalidEarlyAccess('dynCall_iijji');
 var dynCall_iiiijii = makeInvalidEarlyAccess('dynCall_iiiijii');
 var dynCall_iiiifii = makeInvalidEarlyAccess('dynCall_iiiifii');
+var dynCall_iiiidii = makeInvalidEarlyAccess('dynCall_iiiidii');
 var dynCall_vifi = makeInvalidEarlyAccess('dynCall_vifi');
 var dynCall_viifi = makeInvalidEarlyAccess('dynCall_viifi');
 var dynCall_vijii = makeInvalidEarlyAccess('dynCall_vijii');
 var dynCall_iijiii = makeInvalidEarlyAccess('dynCall_iijiii');
 var dynCall_viji = makeInvalidEarlyAccess('dynCall_viji');
 var dynCall_viiji = makeInvalidEarlyAccess('dynCall_viiji');
-var dynCall_iiiidii = makeInvalidEarlyAccess('dynCall_iiiidii');
 var dynCall_vidi = makeInvalidEarlyAccess('dynCall_vidi');
 var dynCall_viidi = makeInvalidEarlyAccess('dynCall_viidi');
 var dynCall_viiifi = makeInvalidEarlyAccess('dynCall_viiifi');
@@ -17569,10 +17569,6 @@ var dynCall_iji = makeInvalidEarlyAccess('dynCall_iji');
 var dynCall_iiiiiiiiiiiiii = makeInvalidEarlyAccess('dynCall_iiiiiiiiiiiiii');
 var dynCall_iiijii = makeInvalidEarlyAccess('dynCall_iiijii');
 var dynCall_iiifii = makeInvalidEarlyAccess('dynCall_iiifii');
-var dynCall_viiffi = makeInvalidEarlyAccess('dynCall_viiffi');
-var dynCall_fii = makeInvalidEarlyAccess('dynCall_fii');
-var dynCall_viiiiiiiii = makeInvalidEarlyAccess('dynCall_viiiiiiiii');
-var dynCall_fifi = makeInvalidEarlyAccess('dynCall_fifi');
 var dynCall_viiiidi = makeInvalidEarlyAccess('dynCall_viiiidi');
 var dynCall_iiiiiiidii = makeInvalidEarlyAccess('dynCall_iiiiiiidii');
 var dynCall_viiidiii = makeInvalidEarlyAccess('dynCall_viiidiii');
@@ -17581,6 +17577,10 @@ var dynCall_jiii = makeInvalidEarlyAccess('dynCall_jiii');
 var dynCall_iiiiidii = makeInvalidEarlyAccess('dynCall_iiiiidii');
 var dynCall_viiiiidi = makeInvalidEarlyAccess('dynCall_viiiiidi');
 var dynCall_ji = makeInvalidEarlyAccess('dynCall_ji');
+var dynCall_viiffi = makeInvalidEarlyAccess('dynCall_viiffi');
+var dynCall_fii = makeInvalidEarlyAccess('dynCall_fii');
+var dynCall_viiiiiiiii = makeInvalidEarlyAccess('dynCall_viiiiiiiii');
+var dynCall_fifi = makeInvalidEarlyAccess('dynCall_fifi');
 var dynCall_viffffi = makeInvalidEarlyAccess('dynCall_viffffi');
 var dynCall_viffffffi = makeInvalidEarlyAccess('dynCall_viffffffi');
 var dynCall_viffi = makeInvalidEarlyAccess('dynCall_viffi');
@@ -17621,10 +17621,11 @@ var dynCall_vfi = makeInvalidEarlyAccess('dynCall_vfi');
 var dynCall_iiiiiiiiii = makeInvalidEarlyAccess('dynCall_iiiiiiiiii');
 var dynCall_fiiiii = makeInvalidEarlyAccess('dynCall_fiiiii');
 var dynCall_iiifi = makeInvalidEarlyAccess('dynCall_iiifi');
+var dynCall_viifii = makeInvalidEarlyAccess('dynCall_viifii');
 var dynCall_iiiffi = makeInvalidEarlyAccess('dynCall_iiiffi');
 var dynCall_viiiiiiiiifii = makeInvalidEarlyAccess('dynCall_viiiiiiiiifii');
-var dynCall_viifii = makeInvalidEarlyAccess('dynCall_viifii');
 var dynCall_viiiifii = makeInvalidEarlyAccess('dynCall_viiiifii');
+var dynCall_iiiiifi = makeInvalidEarlyAccess('dynCall_iiiiifi');
 var dynCall_viiiji = makeInvalidEarlyAccess('dynCall_viiiji');
 var dynCall_iiifiiiiiii = makeInvalidEarlyAccess('dynCall_iiifiiiiiii');
 var dynCall_viiiifi = makeInvalidEarlyAccess('dynCall_viiiifi');
@@ -17644,9 +17645,9 @@ var dynCall_vijiii = makeInvalidEarlyAccess('dynCall_vijiii');
 var dynCall_vjjjiiii = makeInvalidEarlyAccess('dynCall_vjjjiiii');
 var dynCall_vjiiiii = makeInvalidEarlyAccess('dynCall_vjiiiii');
 var dynCall_iijii = makeInvalidEarlyAccess('dynCall_iijii');
+var dynCall_viffii = makeInvalidEarlyAccess('dynCall_viffii');
 var dynCall_viiiffiiii = makeInvalidEarlyAccess('dynCall_viiiffiiii');
 var dynCall_iifffi = makeInvalidEarlyAccess('dynCall_iifffi');
-var dynCall_viffii = makeInvalidEarlyAccess('dynCall_viffii');
 var dynCall_ifffi = makeInvalidEarlyAccess('dynCall_ifffi');
 var dynCall_viiiiiiiiiiiiffi = makeInvalidEarlyAccess('dynCall_viiiiiiiiiiiiffi');
 var dynCall_viiiiiffffi = makeInvalidEarlyAccess('dynCall_viiiiiffffi');
@@ -17855,7 +17856,6 @@ var dynCall_fiiiiii = makeInvalidEarlyAccess('dynCall_fiiiiii');
 var dynCall_ffifi = makeInvalidEarlyAccess('dynCall_ffifi');
 var dynCall_viiiiiiifi = makeInvalidEarlyAccess('dynCall_viiiiiiifi');
 var dynCall_iiiiifii = makeInvalidEarlyAccess('dynCall_iiiiifii');
-var dynCall_iiiiifi = makeInvalidEarlyAccess('dynCall_iiiiifi');
 var dynCall_iiiiffffi = makeInvalidEarlyAccess('dynCall_iiiiffffi');
 var dynCall_iiiffiii = makeInvalidEarlyAccess('dynCall_iiiffiii');
 var dynCall_vifiiiii = makeInvalidEarlyAccess('dynCall_vifiiiii');
@@ -18180,6 +18180,8 @@ function assignWasmExports(wasmExports) {
   dynCall_iiiijii = dynCalls['iiiijii'] = createExportWrapper('dynCall_iiiijii', 8);
   assert(typeof wasmExports['dynCall_iiiifii'] != 'undefined', 'missing Wasm export: dynCall_iiiifii');
   dynCall_iiiifii = dynCalls['iiiifii'] = createExportWrapper('dynCall_iiiifii', 7);
+  assert(typeof wasmExports['dynCall_iiiidii'] != 'undefined', 'missing Wasm export: dynCall_iiiidii');
+  dynCall_iiiidii = dynCalls['iiiidii'] = createExportWrapper('dynCall_iiiidii', 7);
   assert(typeof wasmExports['dynCall_vifi'] != 'undefined', 'missing Wasm export: dynCall_vifi');
   dynCall_vifi = dynCalls['vifi'] = createExportWrapper('dynCall_vifi', 4);
   assert(typeof wasmExports['dynCall_viifi'] != 'undefined', 'missing Wasm export: dynCall_viifi');
@@ -18192,8 +18194,6 @@ function assignWasmExports(wasmExports) {
   dynCall_viji = dynCalls['viji'] = createExportWrapper('dynCall_viji', 5);
   assert(typeof wasmExports['dynCall_viiji'] != 'undefined', 'missing Wasm export: dynCall_viiji');
   dynCall_viiji = dynCalls['viiji'] = createExportWrapper('dynCall_viiji', 6);
-  assert(typeof wasmExports['dynCall_iiiidii'] != 'undefined', 'missing Wasm export: dynCall_iiiidii');
-  dynCall_iiiidii = dynCalls['iiiidii'] = createExportWrapper('dynCall_iiiidii', 7);
   assert(typeof wasmExports['dynCall_vidi'] != 'undefined', 'missing Wasm export: dynCall_vidi');
   dynCall_vidi = dynCalls['vidi'] = createExportWrapper('dynCall_vidi', 4);
   assert(typeof wasmExports['dynCall_viidi'] != 'undefined', 'missing Wasm export: dynCall_viidi');
@@ -18208,14 +18208,6 @@ function assignWasmExports(wasmExports) {
   dynCall_iiijii = dynCalls['iiijii'] = createExportWrapper('dynCall_iiijii', 7);
   assert(typeof wasmExports['dynCall_iiifii'] != 'undefined', 'missing Wasm export: dynCall_iiifii');
   dynCall_iiifii = dynCalls['iiifii'] = createExportWrapper('dynCall_iiifii', 6);
-  assert(typeof wasmExports['dynCall_viiffi'] != 'undefined', 'missing Wasm export: dynCall_viiffi');
-  dynCall_viiffi = dynCalls['viiffi'] = createExportWrapper('dynCall_viiffi', 6);
-  assert(typeof wasmExports['dynCall_fii'] != 'undefined', 'missing Wasm export: dynCall_fii');
-  dynCall_fii = dynCalls['fii'] = createExportWrapper('dynCall_fii', 3);
-  assert(typeof wasmExports['dynCall_viiiiiiiii'] != 'undefined', 'missing Wasm export: dynCall_viiiiiiiii');
-  dynCall_viiiiiiiii = dynCalls['viiiiiiiii'] = createExportWrapper('dynCall_viiiiiiiii', 10);
-  assert(typeof wasmExports['dynCall_fifi'] != 'undefined', 'missing Wasm export: dynCall_fifi');
-  dynCall_fifi = dynCalls['fifi'] = createExportWrapper('dynCall_fifi', 4);
   assert(typeof wasmExports['dynCall_viiiidi'] != 'undefined', 'missing Wasm export: dynCall_viiiidi');
   dynCall_viiiidi = dynCalls['viiiidi'] = createExportWrapper('dynCall_viiiidi', 7);
   assert(typeof wasmExports['dynCall_iiiiiiidii'] != 'undefined', 'missing Wasm export: dynCall_iiiiiiidii');
@@ -18232,6 +18224,14 @@ function assignWasmExports(wasmExports) {
   dynCall_viiiiidi = dynCalls['viiiiidi'] = createExportWrapper('dynCall_viiiiidi', 8);
   assert(typeof wasmExports['dynCall_ji'] != 'undefined', 'missing Wasm export: dynCall_ji');
   dynCall_ji = dynCalls['ji'] = createExportWrapper('dynCall_ji', 2);
+  assert(typeof wasmExports['dynCall_viiffi'] != 'undefined', 'missing Wasm export: dynCall_viiffi');
+  dynCall_viiffi = dynCalls['viiffi'] = createExportWrapper('dynCall_viiffi', 6);
+  assert(typeof wasmExports['dynCall_fii'] != 'undefined', 'missing Wasm export: dynCall_fii');
+  dynCall_fii = dynCalls['fii'] = createExportWrapper('dynCall_fii', 3);
+  assert(typeof wasmExports['dynCall_viiiiiiiii'] != 'undefined', 'missing Wasm export: dynCall_viiiiiiiii');
+  dynCall_viiiiiiiii = dynCalls['viiiiiiiii'] = createExportWrapper('dynCall_viiiiiiiii', 10);
+  assert(typeof wasmExports['dynCall_fifi'] != 'undefined', 'missing Wasm export: dynCall_fifi');
+  dynCall_fifi = dynCalls['fifi'] = createExportWrapper('dynCall_fifi', 4);
   assert(typeof wasmExports['dynCall_viffffi'] != 'undefined', 'missing Wasm export: dynCall_viffffi');
   dynCall_viffffi = dynCalls['viffffi'] = createExportWrapper('dynCall_viffffi', 7);
   assert(typeof wasmExports['dynCall_viffffffi'] != 'undefined', 'missing Wasm export: dynCall_viffffffi');
@@ -18312,14 +18312,16 @@ function assignWasmExports(wasmExports) {
   dynCall_fiiiii = dynCalls['fiiiii'] = createExportWrapper('dynCall_fiiiii', 6);
   assert(typeof wasmExports['dynCall_iiifi'] != 'undefined', 'missing Wasm export: dynCall_iiifi');
   dynCall_iiifi = dynCalls['iiifi'] = createExportWrapper('dynCall_iiifi', 5);
+  assert(typeof wasmExports['dynCall_viifii'] != 'undefined', 'missing Wasm export: dynCall_viifii');
+  dynCall_viifii = dynCalls['viifii'] = createExportWrapper('dynCall_viifii', 6);
   assert(typeof wasmExports['dynCall_iiiffi'] != 'undefined', 'missing Wasm export: dynCall_iiiffi');
   dynCall_iiiffi = dynCalls['iiiffi'] = createExportWrapper('dynCall_iiiffi', 6);
   assert(typeof wasmExports['dynCall_viiiiiiiiifii'] != 'undefined', 'missing Wasm export: dynCall_viiiiiiiiifii');
   dynCall_viiiiiiiiifii = dynCalls['viiiiiiiiifii'] = createExportWrapper('dynCall_viiiiiiiiifii', 13);
-  assert(typeof wasmExports['dynCall_viifii'] != 'undefined', 'missing Wasm export: dynCall_viifii');
-  dynCall_viifii = dynCalls['viifii'] = createExportWrapper('dynCall_viifii', 6);
   assert(typeof wasmExports['dynCall_viiiifii'] != 'undefined', 'missing Wasm export: dynCall_viiiifii');
   dynCall_viiiifii = dynCalls['viiiifii'] = createExportWrapper('dynCall_viiiifii', 8);
+  assert(typeof wasmExports['dynCall_iiiiifi'] != 'undefined', 'missing Wasm export: dynCall_iiiiifi');
+  dynCall_iiiiifi = dynCalls['iiiiifi'] = createExportWrapper('dynCall_iiiiifi', 7);
   assert(typeof wasmExports['dynCall_viiiji'] != 'undefined', 'missing Wasm export: dynCall_viiiji');
   dynCall_viiiji = dynCalls['viiiji'] = createExportWrapper('dynCall_viiiji', 7);
   assert(typeof wasmExports['dynCall_iiifiiiiiii'] != 'undefined', 'missing Wasm export: dynCall_iiifiiiiiii');
@@ -18358,12 +18360,12 @@ function assignWasmExports(wasmExports) {
   dynCall_vjiiiii = dynCalls['vjiiiii'] = createExportWrapper('dynCall_vjiiiii', 8);
   assert(typeof wasmExports['dynCall_iijii'] != 'undefined', 'missing Wasm export: dynCall_iijii');
   dynCall_iijii = dynCalls['iijii'] = createExportWrapper('dynCall_iijii', 6);
+  assert(typeof wasmExports['dynCall_viffii'] != 'undefined', 'missing Wasm export: dynCall_viffii');
+  dynCall_viffii = dynCalls['viffii'] = createExportWrapper('dynCall_viffii', 6);
   assert(typeof wasmExports['dynCall_viiiffiiii'] != 'undefined', 'missing Wasm export: dynCall_viiiffiiii');
   dynCall_viiiffiiii = dynCalls['viiiffiiii'] = createExportWrapper('dynCall_viiiffiiii', 10);
   assert(typeof wasmExports['dynCall_iifffi'] != 'undefined', 'missing Wasm export: dynCall_iifffi');
   dynCall_iifffi = dynCalls['iifffi'] = createExportWrapper('dynCall_iifffi', 6);
-  assert(typeof wasmExports['dynCall_viffii'] != 'undefined', 'missing Wasm export: dynCall_viffii');
-  dynCall_viffii = dynCalls['viffii'] = createExportWrapper('dynCall_viffii', 6);
   assert(typeof wasmExports['dynCall_ifffi'] != 'undefined', 'missing Wasm export: dynCall_ifffi');
   dynCall_ifffi = dynCalls['ifffi'] = createExportWrapper('dynCall_ifffi', 5);
   assert(typeof wasmExports['dynCall_viiiiiiiiiiiiffi'] != 'undefined', 'missing Wasm export: dynCall_viiiiiiiiiiiiffi');
@@ -18780,8 +18782,6 @@ function assignWasmExports(wasmExports) {
   dynCall_viiiiiiifi = dynCalls['viiiiiiifi'] = createExportWrapper('dynCall_viiiiiiifi', 10);
   assert(typeof wasmExports['dynCall_iiiiifii'] != 'undefined', 'missing Wasm export: dynCall_iiiiifii');
   dynCall_iiiiifii = dynCalls['iiiiifii'] = createExportWrapper('dynCall_iiiiifii', 8);
-  assert(typeof wasmExports['dynCall_iiiiifi'] != 'undefined', 'missing Wasm export: dynCall_iiiiifi');
-  dynCall_iiiiifi = dynCalls['iiiiifi'] = createExportWrapper('dynCall_iiiiifi', 7);
   assert(typeof wasmExports['dynCall_iiiiffffi'] != 'undefined', 'missing Wasm export: dynCall_iiiiffffi');
   dynCall_iiiiffffi = dynCalls['iiiiffffi'] = createExportWrapper('dynCall_iiiiffffi', 9);
   assert(typeof wasmExports['dynCall_iiiffiii'] != 'undefined', 'missing Wasm export: dynCall_iiiffiii');
@@ -19954,6 +19954,8 @@ var wasmImports = {
   /** @export */
   invoke_iiiiiffiffiiiiiiiiiiii,
   /** @export */
+  invoke_iiiiifi,
+  /** @export */
   invoke_iiiiii,
   /** @export */
   invoke_iiiiiiffiiiiiiiiiffffiii,
@@ -20542,6 +20544,17 @@ function invoke_iiiifii(index,a1,a2,a3,a4,a5,a6) {
   }
 }
 
+function invoke_iiiidii(index,a1,a2,a3,a4,a5,a6) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiiidii(index,a1,a2,a3,a4,a5,a6);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
 function invoke_fii(index,a1,a2) {
   var sp = stackSave();
   try {
@@ -20601,17 +20614,6 @@ function invoke_viiifi(index,a1,a2,a3,a4,a5) {
   var sp = stackSave();
   try {
     dynCall_viiifi(index,a1,a2,a3,a4,a5);
-  } catch(e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_iiiidii(index,a1,a2,a3,a4,a5,a6) {
-  var sp = stackSave();
-  try {
-    return dynCall_iiiidii(index,a1,a2,a3,a4,a5,a6);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
@@ -20685,83 +20687,6 @@ function invoke_iiiiiiffiiiiiiiiiffffiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a1
   }
 }
 
-function invoke_fi(index,a1) {
-  var sp = stackSave();
-  try {
-    return dynCall_fi(index,a1);
-  } catch(e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_viifiii(index,a1,a2,a3,a4,a5,a6) {
-  var sp = stackSave();
-  try {
-    dynCall_viifiii(index,a1,a2,a3,a4,a5,a6);
-  } catch(e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_viiifii(index,a1,a2,a3,a4,a5,a6) {
-  var sp = stackSave();
-  try {
-    dynCall_viiifii(index,a1,a2,a3,a4,a5,a6);
-  } catch(e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_iiifii(index,a1,a2,a3,a4,a5) {
-  var sp = stackSave();
-  try {
-    return dynCall_iiifii(index,a1,a2,a3,a4,a5);
-  } catch(e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_viiffi(index,a1,a2,a3,a4,a5) {
-  var sp = stackSave();
-  try {
-    dynCall_viiffi(index,a1,a2,a3,a4,a5);
-  } catch(e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_iiffi(index,a1,a2,a3,a4) {
-  var sp = stackSave();
-  try {
-    return dynCall_iiffi(index,a1,a2,a3,a4);
-  } catch(e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_viiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9) {
-  var sp = stackSave();
-  try {
-    dynCall_viiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9);
-  } catch(e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
 function invoke_viiiidi(index,a1,a2,a3,a4,a5,a6) {
   var sp = stackSave();
   try {
@@ -20806,6 +20731,17 @@ function invoke_viiidiii(index,a1,a2,a3,a4,a5,a6,a7) {
   }
 }
 
+function invoke_iiifii(index,a1,a2,a3,a4,a5) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiifii(index,a1,a2,a3,a4,a5);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
 function invoke_iiiiidii(index,a1,a2,a3,a4,a5,a6,a7) {
   var sp = stackSave();
   try {
@@ -20821,6 +20757,72 @@ function invoke_viiiiidi(index,a1,a2,a3,a4,a5,a6,a7) {
   var sp = stackSave();
   try {
     dynCall_viiiiidi(index,a1,a2,a3,a4,a5,a6,a7);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_fi(index,a1) {
+  var sp = stackSave();
+  try {
+    return dynCall_fi(index,a1);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viifiii(index,a1,a2,a3,a4,a5,a6) {
+  var sp = stackSave();
+  try {
+    dynCall_viifiii(index,a1,a2,a3,a4,a5,a6);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiifii(index,a1,a2,a3,a4,a5,a6) {
+  var sp = stackSave();
+  try {
+    dynCall_viiifii(index,a1,a2,a3,a4,a5,a6);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiffi(index,a1,a2,a3,a4,a5) {
+  var sp = stackSave();
+  try {
+    dynCall_viiffi(index,a1,a2,a3,a4,a5);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_iiffi(index,a1,a2,a3,a4) {
+  var sp = stackSave();
+  try {
+    return dynCall_iiffi(index,a1,a2,a3,a4);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9) {
+  var sp = stackSave();
+  try {
+    dynCall_viiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
@@ -21158,6 +21160,17 @@ function invoke_iiifi(index,a1,a2,a3,a4) {
   }
 }
 
+function invoke_viifii(index,a1,a2,a3,a4,a5) {
+  var sp = stackSave();
+  try {
+    dynCall_viifii(index,a1,a2,a3,a4,a5);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
 function invoke_iiiffi(index,a1,a2,a3,a4,a5) {
   var sp = stackSave();
   try {
@@ -21180,10 +21193,10 @@ function invoke_viiiiiiiiifii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12) {
   }
 }
 
-function invoke_viifii(index,a1,a2,a3,a4,a5) {
+function invoke_viiiifii(index,a1,a2,a3,a4,a5,a6,a7) {
   var sp = stackSave();
   try {
-    dynCall_viifii(index,a1,a2,a3,a4,a5);
+    dynCall_viiiifii(index,a1,a2,a3,a4,a5,a6,a7);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
@@ -21191,10 +21204,10 @@ function invoke_viifii(index,a1,a2,a3,a4,a5) {
   }
 }
 
-function invoke_viiiifii(index,a1,a2,a3,a4,a5,a6,a7) {
+function invoke_iiiiifi(index,a1,a2,a3,a4,a5,a6) {
   var sp = stackSave();
   try {
-    dynCall_viiiifii(index,a1,a2,a3,a4,a5,a6,a7);
+    return dynCall_iiiiifi(index,a1,a2,a3,a4,a5,a6);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
@@ -21521,10 +21534,10 @@ function invoke_vji(index,a1,a2,a3) {
   }
 }
 
-function invoke_iiijii(index,a1,a2,a3,a4,a5,a6) {
+function invoke_viidiji(index,a1,a2,a3,a4,a5,a6,a7) {
   var sp = stackSave();
   try {
-    return dynCall_iiijii(index,a1,a2,a3,a4,a5,a6);
+    dynCall_viidiji(index,a1,a2,a3,a4,a5,a6,a7);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
@@ -21532,10 +21545,10 @@ function invoke_iiijii(index,a1,a2,a3,a4,a5,a6) {
   }
 }
 
-function invoke_viidiji(index,a1,a2,a3,a4,a5,a6,a7) {
+function invoke_iiijii(index,a1,a2,a3,a4,a5,a6) {
   var sp = stackSave();
   try {
-    dynCall_viidiji(index,a1,a2,a3,a4,a5,a6,a7);
+    return dynCall_iiijii(index,a1,a2,a3,a4,a5,a6);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
